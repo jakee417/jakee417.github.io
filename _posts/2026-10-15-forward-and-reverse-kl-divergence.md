@@ -149,7 +149,6 @@ Define the reward-tilted distribution:
 
 $$
 p^*(y) = \frac{\pi_{ref}(y) \exp(r(y)/\beta)}{Z}
-
 $$
 
 $$
@@ -177,7 +176,7 @@ $\beta \log Z$ does not depend on $\theta$, so maximizing reward with a KL penal
 
 ### On-Policy Distillation
 
-On-policy distillation keeps the teacher of SFT but the sampling of RL. Responses are drawn from the student $\pi_\theta$ and scored by a teacher $\pi_T$. Its reverse KL loss, at sequence level:
+On-policy distillation keeps the teacher of SFT but the sampling of RL. Responses are drawn from the student $\pi_\theta$ and scored by a teacher $\pi_T$. Its loss is given by:
 
 $$
 \mathcal{L}_{OPD} = \sum_y \pi_\theta(y) \left[ \log \pi_\theta(y) - \log \pi_T(y) \right] = D_{KL}(\pi_\theta\|\pi_T)
